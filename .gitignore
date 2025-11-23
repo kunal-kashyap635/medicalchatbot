@@ -1,0 +1,64 @@
+# -------------------------
+# Python Ignored Files
+# -------------------------
+__pycache__/
+*.py[cod]
+*.so
+
+# -------------------------
+# Virtual Environments
+# -------------------------
+medical_env/
+.env/
+venv/
+.venv/
+
+# -------------------------
+# Environment / Secrets
+# -------------------------
+.env
+*.env
+*.env.*
+secret.json
+config.json
+keys.json
+
+# Prevent accidentally pushing keys inside Jupyter notebooks
+**/*_checkpoint.ipynb
+.ipynb_checkpoints/
+
+# -------------------------
+# Jupyter Notebook
+# -------------------------
+*.ipynb
+!README.ipynb  # allow only if needed
+
+# -------------------------
+# IDE / Editor
+# -------------------------
+.vscode/
+.idea/
+
+# -------------------------
+# OS / System
+# -------------------------
+.DS_Store
+Thumbs.db
+
+# -------------------------
+# Log Files
+# -------------------------
+*.log
+
+# -------------------------
+# Build / Dist
+# -------------------------
+build/
+dist/
+*.egg-info/
+
+# -------------------------
+# Cache
+# -------------------------
+.pytest_cache/
+cache/

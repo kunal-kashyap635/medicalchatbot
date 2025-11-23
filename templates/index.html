@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>🩺 Medical Chatbot</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(135deg, #dbeafe, #e0f7fa);
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .chat-box {
+        background: #ffffff;
+        width: 420px;
+        height: 600px;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      
+      .header {
+        background: #1976d2;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        font-size: 1.3em;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+      }
+      
+      .messages {
+        flex-grow: 1;
+        padding: 15px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background-color: #f5f8fa;
+      }
+      
+      .msg {
+        padding: 10px 15px;
+        border-radius: 15px;
+        max-width: 85%;
+        white-space: pre-wrap;
+        line-height: 1.6;
+      }
+      
+      .user {
+        background-color: #e3f2fd;
+        align-self: flex-end;
+        border-bottom-right-radius: 3px;
+      }
+      
+      .bot {
+        background-color: #e8f5e9;
+        align-self: flex-start;
+        border-bottom-left-radius: 3px;
+      }
+      
+      .input-area {
+        display: flex;
+        border-top: 1px solid #ccc;
+        padding: 10px;
+        background: #fafafa;
+      }
+      
+      textarea {
+        flex-grow: 1;
+        border: 1px solid #90caf9;
+        border-radius: 10px;
+        padding: 8px;
+        resize: none;
+        font-size: 14px;
+        height: 50px;
+        outline: none;
+      }
+      
+      button {
+        margin-left: 10px;
+        background-color: #1976d2;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 15px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 14px;
+      }
+      
+      button:hover {
+        background-color: #0d47a1;
+      }
+      
+      /* Markdown formatting styles */
+      .msg strong {
+        color: #1565c0;
+      }
+      .msg ul,
+      .msg ol {
+        margin: 6px 0 6px 15px;
+        padding: 0;
+      }
+      .msg li {
+        list-style-type: '• ';
+        margin-bottom: 2px;
+      }
+      .msg p {
+        margin: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="chat-box">
+      <div class="header">🩺 Medical Chatbot</div>
+      <div class="messages" id="chatMessages"></div>
+
+      <div class="input-area">
+        <textarea id="question" placeholder="Ask a medical question..."></textarea>
+        <button onclick="askBot()">Send</button>
+      </div>
+    </div>
+
+    <script>
+      function formatMarkdown(text) {
+        // Replace **bold**, keep numbered/bulleted lines neat
+        return text
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/(\r\n|\r|\n)/g, '<br>')
+          .replace(/\-\s/g, '• ') // keep inline bullets neat
+          .replace(/\*\s/g, '• ') // handle markdown style list
+          .replace(/\s{2,}/g, ' ') // remove excessive spaces
+      }
+      
+      async function askBot() {
+        const questionBox = document.getElementById('question')
+        const messagesDiv = document.getElementById('chatMessages')
+        const question = questionBox.value.trim()
+        if (!question) return
+      
+        // Show user message
+        const userMsg = document.createElement('div')
+        userMsg.classList.add('msg', 'user')
+        userMsg.textContent = question
+        messagesDiv.appendChild(userMsg)
+      
+        questionBox.value = ''
+      
+        // Show bot typing
+        const botMsg = document.createElement('div')
+        botMsg.classList.add('msg', 'bot')
+        botMsg.innerHTML = '<i>Typing...</i>'
+        messagesDiv.appendChild(botMsg)
+        messagesDiv.scrollTop = messagesDiv.scrollHeight
+      
+        try {
+          const res = await fetch('/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question })
+          })
+      
+          const data = await res.json()
+          if (res.ok) {
+            botMsg.innerHTML = formatMarkdown('💬 ' + data.response)
+          } else {
+            botMsg.innerHTML = '❌ ' + (data.error || 'Something went wrong.')
+          }
+        } catch (error) {
+          botMsg.innerHTML = '⚠️ Server error. Try again later.'
+        }
+      
+        messagesDiv.scrollTop = messagesDiv.scrollHeight
+      }
+    </script>
+  </body>
+</html>

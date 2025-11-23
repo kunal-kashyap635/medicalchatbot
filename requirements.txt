@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+python-dotenv
+mysql-connector-python
+sqlalchemy
+pandas
+pinecone
+langchain
+langchain-core
+langchain-pinecone
+langchain-huggingface
+langchain-groq
+langchain-text-splitters
+huggingface-hub
+pydantic
+sentence_transformers
